@@ -14,3 +14,4 @@ class LessonAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "course")
     list_filter = ("course",)
     search_fields = ("name",)
+
