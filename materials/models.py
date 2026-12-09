@@ -1,7 +1,16 @@
+from django.conf import settings
 from django.db import models
 
 
 class Course(models.Model):
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="courses",
+        verbose_name="Владелец",
+    )
     name = models.CharField(
         max_length=150,
         verbose_name="Название курса",
@@ -25,6 +34,14 @@ class Course(models.Model):
 
 
 class Lesson(models.Model):
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="lessons",
+        verbose_name="Владелец",
+    )
     course = models.ForeignKey(
         Course,
         on_delete=models.CASCADE,
