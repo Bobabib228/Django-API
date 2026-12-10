@@ -2,6 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from .views import (
+    CourseSubscriptionAPIView,
     CourseViewSet,
     LessonListCreateAPIView,
     LessonRetrieveUpdateDestroyAPIView,
@@ -11,6 +12,7 @@ router = DefaultRouter()
 router.register(r"courses", CourseViewSet, basename="course")
 
 urlpatterns = [
+    path("subscriptions/", CourseSubscriptionAPIView.as_view(), name="course-subscription"),
     path("", include(router.urls)),
     path(
         "lessons/",
