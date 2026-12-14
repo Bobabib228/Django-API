@@ -1,8 +1,13 @@
 from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models
 
 
 class Course(models.Model):
+    price_in_cents = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(50)],
+        verbose_name="Цена в центах США",
+    )
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -31,6 +36,29 @@ class Course(models.Model):
     class Meta:
         verbose_name = "Курс"
         verbose_name_plural = "Курсы"
+
+
+class CourseUpdate(models.Model):
+    course = models.OneToOneField(Course, on_delete=models.CASCADE)
+    last_updated_at = models.DateTimeField()
+
+
+class CourseSubscription(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="course_subscriptions",
+    )
+    course = models.ForeignKey(
+        Course,
+        on_delete=models.CASCADE,
+        related_name="subscriptions",
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=("user", "course"), name="unique_course_subscription"),
+        ]
 
 
 class Lesson(models.Model):
