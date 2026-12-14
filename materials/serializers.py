@@ -8,6 +8,15 @@ class CourseSubscriptionSerializer(serializers.Serializer):
     course_id = serializers.IntegerField(min_value=1)
 
 
+class CourseSubscriptionResponseSerializer(serializers.Serializer):
+    message = serializers.CharField()
+    is_subscribed = serializers.BooleanField()
+
+
+class CourseCheckoutResponseSerializer(serializers.Serializer):
+    checkout_url = serializers.URLField()
+
+
 class LessonSerializer(serializers.ModelSerializer):
     def validate_course(self, course):
         if self.instance is None:
@@ -35,10 +44,10 @@ class CourseSerializer(serializers.ModelSerializer):
     lessons = LessonSerializer(many=True, read_only=True)
     is_subscribed = serializers.SerializerMethodField()
 
-    def get_lessons_count(self, obj):
+    def get_lessons_count(self, obj) -> int:
         return obj.lessons.count()
 
-    def get_is_subscribed(self, obj):
+    def get_is_subscribed(self, obj) -> bool:
         if hasattr(obj, "has_subscription"):
             return obj.has_subscription
         request = self.context.get("request")
@@ -50,5 +59,5 @@ class CourseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Course
         fields = "__all__"
-        read_only_fields = ("owner",)
+        read_only_fields = ("owner", "price_in_cents")
         extra_kwargs = {"description": {"validators": [validate_description_links]}}

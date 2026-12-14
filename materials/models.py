@@ -1,8 +1,13 @@
 from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models
 
 
 class Course(models.Model):
+    price_in_cents = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(50)],
+        verbose_name="Цена в центах США",
+    )
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
