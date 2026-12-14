@@ -12,10 +12,13 @@ class UserRegistrationAPIView(generics.CreateAPIView):
 
 
 class UserQuerysetMixin:
+    queryset = User.objects.order_by("pk")
     serializer_class = UserSerializer
 
     def get_queryset(self):
-        users = User.objects.order_by("pk")
+        users = self.queryset.all()
+        if getattr(self, "swagger_fake_view", False):
+            return users.none()
         if self.request.user.is_staff:
             return users
         return users.filter(pk=self.request.user.pk)
