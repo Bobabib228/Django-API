@@ -38,6 +38,11 @@ class Course(models.Model):
         verbose_name_plural = "Курсы"
 
 
+class CourseUpdate(models.Model):
+    course = models.OneToOneField(Course, on_delete=models.CASCADE)
+    last_updated_at = models.DateTimeField()
+
+
 class CourseSubscription(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
